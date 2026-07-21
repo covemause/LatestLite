@@ -1,0 +1,156 @@
+﻿<Window x:Class="LatestLite.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LatestLite.App"
+        xmlns:services="clr-namespace:LatestLite.App.Services"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}" Height="600" Width="950"
+        Background="#F3F4F6" FontFamily="Segoe UI, Yu Gothic UI">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#3B82F6" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="4"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- ヘッダー／ツールバー -->
+            <RowDefinition Height="Auto"/>
+            <!-- メインコンテンツ -->
+            <RowDefinition Height="*"/>
+            <!-- フッター（設定） -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- ヘッダー -->
+        <Border Grid.Row="0" Background="#1F2937" Padding="20,12">
+            <DockPanel>
+                <TextBlock Text="LatestLite" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{Binding CheckNowButton}" Command="{Binding CheckAllCommand}" Background="#10B981" Margin="5,0,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        
+        <!-- メイン画面 -->
+        <Grid Grid.Row="1" Margin="15">
+            <Grid.ColumnDefinitions>
+                <!-- アプリ一覧リスト (左) -->
+                <ColumnDefinition Width="1.5*"/>
+                <!-- 詳細＆追加フォーム (右) -->
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- 左ペイン: 監視中アプリ一覧 -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,15,0" Padding="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Text="{Binding AppListHeader}" FontSize="16" FontWeight="Bold" Margin="0,0,0,15" Foreground="#374151"/>
+                    
+                    <ListView Grid.Row="1" ItemsSource="{Binding Apps}" SelectedItem="{Binding SelectedApp}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="App Name" DisplayMemberBinding="{Binding Name}" Width="160"/>
+                                <GridViewColumn Header="Current" DisplayMemberBinding="{Binding CurrentVersion}" Width="100"/>
+                                <GridViewColumn Header="Latest" DisplayMemberBinding="{Binding LatestVersion}" Width="100"/>
+                                <GridViewColumn Header="Type" DisplayMemberBinding="{Binding CheckType}" Width="100"/>
+                                <GridViewColumn Header="Last Checked" DisplayMemberBinding="{Binding LastChecked, StringFormat={}{0:yyyy/MM/dd HH:mm}}" Width="140"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+            
+            <!-- 右ペイン: 制御操作・追加編集 -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <!-- 詳細／削除エリア -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 追加フォームエリア -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 詳細／削除 -->
+                <Border Grid.Row="0" Background="White" CornerRadius="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,0,15" Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="App Properties" FontSize="14" FontWeight="Bold" Foreground="#374151" Margin="0,0,0,10"/>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="{Binding SelectedApp.Name, FallbackValue='Please select an app'}" FontSize="16" FontWeight="SemiBold" Margin="0,0,12,12"/>
+                            <Button Content="{Binding DeleteButton}" Command="{Binding DeleteAppCommand}" Background="#EF4444" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                
+                <!-- 新規追加フォーム -->
+                <Border Grid.Row="1" Background="White" CornerRadius="8" BorderBrush="#E5E7EB" BorderThickness="1" Padding="15">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="Add New Application" FontSize="14" FontWeight="Bold" Margin="0,0,0,15" Foreground="#374151"/>
+                            
+                            <TextBlock Text="{Binding AppNameLabel}" Margin="0,0,0,4" Foreground="#4B5563"/>
+                            <TextBox Margin="0,0,0,12" Padding="6" Text="{Binding NewAppName, UpdateSourceTrigger=PropertyChanged}"/>
+                            
+                            <TextBlock Text="{Binding CurrentVersionLabel}" Margin="0,0,0,4" Foreground="#4B5563"/>
+                            <TextBox Margin="0,0,0,12" Padding="6" Text="{Binding NewCurrentVersion, UpdateSourceTrigger=PropertyChanged}"/>
+                            
+                            <TextBlock Text="{Binding CheckTypeLabel}" Margin="0,0,0,4" Foreground="#4B5563"/>
+                            <ComboBox ItemsSource="{Binding AvailableCheckTypes}" SelectedItem="{Binding NewCheckType}" Margin="0,0,0,12" Padding="6"/>
+                            
+                            <TextBlock Text="{Binding ParameterLabel}" Margin="0,0,0,4" Foreground="#4B5563"/>
+                            <TextBox Margin="0,0,0,12" Padding="6" Text="{Binding NewCheckParameter, UpdateSourceTrigger=PropertyChanged}"/>
+                            
+                            <TextBlock Text="Additional Parameter (e.g. Web Regex / Script Path)" Margin="0,0,0,4" Foreground="#4B5563"/>
+                            <TextBox Margin="0,0,0,18" Padding="6" Text="{Binding NewAdditionalParameter, UpdateSourceTrigger=PropertyChanged}"/>
+                            
+                            <Button Content="{Binding AddAppButton}" Command="{Binding AddAppCommand}" Background="#3B82F6" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+        
+        <!-- フッター (設定エリア) -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="20,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Text="{Binding SettingsHeader}" FontSize="15" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding LanguageLabel}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#4B5563"/>
+                    <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding Language}" Width="110" Margin="0,0,20,0" Padding="5"/>
+                    
+                    <TextBlock Text="{Binding CheckIntervalLabel}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#4B5563"/>
+                    <TextBox Text="{Binding CheckIntervalMinutes, UpdateSourceTrigger=PropertyChanged}" Width="70" Margin="0,0,20,0" VerticalAlignment="Center" Padding="5"/>
+                    
+                    <CheckBox Content="{Binding NotificationLabel}" IsChecked="{Binding NotificationEnabled}" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                    <CheckBox Content="{Binding RunAtStartupLabel}" IsChecked="{Binding RunAtStartup}" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                    
+                    <Button Content="Save" Command="{Binding SaveSettingsCommand}" Background="#4B5563"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

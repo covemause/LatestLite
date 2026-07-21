@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>LatestLite - アプリバージョン監視</value>
+  </data>
+  <data name="AppListHeader" xml:space="preserve">
+    <value>監視対象アプリケーション</value>
+  </data>
+  <data name="SettingsHeader" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>言語 (Language)</value>
+  </data>
+  <data name="CheckIntervalLabel" xml:space="preserve">
+    <value>チェック間隔 (分)</value>
+  </data>
+  <data name="NotificationLabel" xml:space="preserve">
+    <value>通知を有効にする</value>
+  </data>
+  <data name="RunAtStartupLabel" xml:space="preserve">
+    <value>スタートアップ時に起動する</value>
+  </data>
+  <data name="CheckNowButton" xml:space="preserve">
+    <value>今すぐチェック</value>
+  </data>
+  <data name="AddAppButton" xml:space="preserve">
+    <value>アプリ追加</value>
+  </data>
+  <data name="AppNameLabel" xml:space="preserve">
+    <value>アプリ名</value>
+  </data>
+  <data name="CurrentVersionLabel" xml:space="preserve">
+    <value>現在のバージョン</value>
+  </data>
+  <data name="LatestVersionLabel" xml:space="preserve">
+    <value>最新バージョン</value>
+  </data>
+  <data name="CheckTypeLabel" xml:space="preserve">
+    <value>監視方法</value>
+  </data>
+  <data name="ParameterLabel" xml:space="preserve">
+    <value>パラメータ</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="AppUpToDate" xml:space="preserve">
+    <value>最新です</value>
+  </data>
+  <data name="AppOutOfDate" xml:space="preserve">
+    <value>アップデートがあります！</value>
+  </data>
+  <data name="NotificationTitle" xml:space="preserve">
+    <value>アップデート通知</value>
+  </data>
+  <data name="NotificationMessage" xml:space="preserve">
+    <value>{0}件のアプリに新しいバージョンが見つかりました。</value>
+  </data>
+</root>

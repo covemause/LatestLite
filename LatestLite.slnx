@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LatestLite.App/LatestLite.App.csproj" />
+    <Project Path="src/LatestLite.Core/LatestLite.Core.csproj" />
+  </Folder>
+</Solution>
